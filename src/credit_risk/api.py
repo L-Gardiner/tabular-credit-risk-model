@@ -10,6 +10,7 @@ from __future__ import annotations
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
 
 from credit_risk import __version__
 from credit_risk.predict import PredictionRequest, PredictionResponse, load_model, predict
@@ -28,6 +29,12 @@ app = FastAPI(
     description="Predicts the probability that a borrower defaults, with a risk band.",
     lifespan=lifespan,
 )
+
+
+@app.get("/")
+def root():
+    """Redirect root to interactive API docs."""
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health")

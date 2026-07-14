@@ -20,7 +20,7 @@ check: lint typecheck test  ## Full local quality gate
 train:          ## Train pipeline -> models/ + docs/metrics.json + docs/img/
 	uv run python -m credit_risk.train
 
-run-api:        ## Serve FastAPI locally
+run-api:        ## Serve FastAPI locally (http://127.0.0.1:8000 redirects to /docs)
 	uv run uvicorn credit_risk.api:app --reload
 
 run-app:        ## Serve Streamlit locally

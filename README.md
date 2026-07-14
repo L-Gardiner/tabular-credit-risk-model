@@ -51,7 +51,7 @@ the exact same object serves predictions. See [`docs/architecture.md`](docs/arch
 uv sync
 make check          # ruff + pyright + pytest
 make train          # downloads data, trains, writes models/ + docs/metrics.json + docs/img/
-make run-api        # FastAPI at http://127.0.0.1:8000 (docs at /docs)
+make run-api        # FastAPI root redirects to Swagger docs at http://127.0.0.1:8000/docs
 make run-app        # Streamlit demo
 ```
 Example request:
